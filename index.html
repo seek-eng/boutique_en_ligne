@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FASO FANI — Pagnes Traditionnels du Burkina</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--noir:#0d0905;--creme:#faf3e8;--or:#b5651d;--or-clair:#d4956a;--gris:#8a8070;--gris-clair:#ede5d8;--blanc:#fefcf8;--indigo:#2c3e7a;--vert:#1a5c2e;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--creme);color:var(--noir);overflow-x:hidden;}
+
+/* ── BOUTIQUE ── */
+.annonce-barre{background:var(--noir);color:var(--or-clair);text-align:center;padding:10px;font-size:12px;letter-spacing:2px;text-transform:uppercase;}
+header{position:sticky;top:0;z-index:100;background:rgba(245,240,232,.97);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,168,76,.2);}
+.header-inner{max-width:1400px;margin:0 auto;padding:0 40px;height:72px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;letter-spacing:6px;text-transform:uppercase;color:var(--noir);text-decoration:none;}
+.logo span{color:var(--or);}
+nav{display:flex;gap:32px;}
+nav a{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--noir);text-decoration:none;cursor:pointer;transition:color .2s;}
+nav a:hover,nav a.active{color:var(--or);}
+.header-actions{display:flex;gap:20px;align-items:center;}
+.btn-icone{background:none;border:none;cursor:pointer;color:var(--noir);transition:color .2s;position:relative;}
+.btn-icone:hover{color:var(--or);}
+.btn-icone svg{width:22px;height:22px;}
+.badge-panier{position:absolute;top:-6px;right:-6px;background:var(--or);color:var(--noir);font-size:9px;font-weight:600;width:16px;height:16px;border-radius:50%;display:none;align-items:center;justify-content:center;}
+.hero{height:92vh;min-height:600px;position:relative;overflow:hidden;display:flex;align-items:center;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0a0a0a 0%,#1a1510 40%,#2a1f10 70%,#0a0a0a 100%);}
+.hero-texture{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23c9a84c' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.hero-contenu{position:relative;max-width:1400px;margin:0 auto;padding:0 80px;color:var(--creme);animation:fadeUp .8s ease forwards;}
+.hero-eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--or);margin-bottom:20px;}
+.hero-titre{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,8vw,110px);font-weight:300;line-height:.95;margin-bottom:30px;}
+.hero-titre em{font-style:italic;color:var(--or-clair);}
+.hero-sous-titre{font-size:15px;color:rgba(245,240,232,.6);max-width:400px;line-height:1.7;margin-bottom:48px;font-weight:300;}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);color:rgba(245,240,232,.4);font-size:10px;letter-spacing:3px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;}
+.hero-scroll::after{content:'';width:1px;height:40px;background:linear-gradient(to bottom,rgba(201,168,76,.6),transparent);animation:scrollPulse 2s infinite;}
+.btn-primaire{background:var(--or);color:var(--noir);border:none;padding:14px 40px;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s;font-family:'DM Sans',sans-serif;font-weight:500;}
+.btn-primaire:hover{background:var(--or-clair);transform:translateY(-1px);}
+.btn-secondaire{background:transparent;color:var(--creme);border:1px solid rgba(245,240,232,.4);padding:14px 40px;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s;font-family:'DM Sans',sans-serif;}
+.btn-secondaire:hover{border-color:var(--or);color:var(--or);}
+.section{max-width:1400px;margin:0 auto;padding:100px 40px;}
+.section-entete{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:60px;}
+.section-titre{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,56px);font-weight:300;line-height:1.1;}
+.section-titre em{font-style:italic;color:var(--or);}
+.lien-voir-tout{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--or);cursor:pointer;border-bottom:1px solid var(--or);padding-bottom:2px;transition:opacity .2s;background:none;border-top:none;border-left:none;border-right:none;font-family:'DM Sans',sans-serif;}
+.lien-voir-tout:hover{opacity:.6;}
+.grille-categories{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:16px;height:560px;}
+.carte-categorie{position:relative;overflow:hidden;cursor:pointer;background:var(--noir);}
+.carte-categorie:first-child{grid-row:1/3;}
+.carte-categorie-bg{position:absolute;inset:0;transition:transform .6s ease;}
+.carte-categorie:hover .carte-categorie-bg{transform:scale(1.05);}
+.cat-femme{background:linear-gradient(135deg,#1a0f0a,#2d1f15,#1a0f0a);}
+.cat-homme{background:linear-gradient(135deg,#0a0f1a,#151f2d,#0a0f1a);}
+.cat-enfant{background:linear-gradient(135deg,#0a1a0f,#152d1f,#0a1a0f);}
+.cat-accessoires{background:linear-gradient(135deg,#1a1a0a,#2d2d15,#1a1a0a);}
+.cat-motif{position:absolute;inset:0;opacity:.15;display:flex;align-items:center;justify-content:center;font-size:120px;}
+.cat-image{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.5;}
+.carte-categorie-info{position:absolute;bottom:0;left:0;right:0;padding:32px;background:linear-gradient(to top,rgba(10,10,10,.9),transparent);color:var(--creme);}
+.cat-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--or);margin-bottom:6px;}
+.cat-nom{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;margin-bottom:4px;}
+.cat-nb{font-size:12px;color:rgba(245,240,232,.5);}
+.filtres{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:48px;}
+.btn-filtre{padding:8px 20px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;background:transparent;border:1px solid rgba(10,10,10,.2);cursor:pointer;color:var(--gris);transition:all .2s;font-family:'DM Sans',sans-serif;}
+.btn-filtre:hover,.btn-filtre.actif{background:var(--noir);color:var(--creme);border-color:var(--noir);}
+.grille-produits{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:32px 24px;}
+.carte-produit{cursor:pointer;}
+.produit-image-wrap{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--gris-clair);margin-bottom:16px;}
+.produit-image-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:80px;transition:transform .5s ease;}
+.produit-image-photo{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .5s ease;}
+.carte-produit:hover .produit-image-bg,.carte-produit:hover .produit-image-photo{transform:scale(1.08);}
+.produit-badge{position:absolute;top:12px;left:12px;background:var(--or);color:var(--noir);font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;}
+.produit-badge.solde{background:#c0392b;color:#fff;}
+.produit-badge.nouveau{background:var(--or);color:var(--noir);}
+.produit-actions-hover{position:absolute;bottom:0;left:0;right:0;padding:16px;display:flex;gap:8px;transform:translateY(100%);transition:all .3s;}
+.carte-produit:hover .produit-actions-hover{transform:translateY(0);background:rgba(10,10,10,.85);}
+.btn-ajout-panier{flex:1;background:var(--or);color:var(--noir);border:none;padding:10px;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:background .2s;}
+.btn-ajout-panier:hover{background:var(--or-clair);}
+.btn-favoris{background:rgba(245,240,232,.1);border:1px solid rgba(245,240,232,.2);color:var(--creme);padding:10px 12px;cursor:pointer;transition:all .2s;}
+.btn-favoris:hover{background:rgba(245,240,232,.2);}
+.btn-favoris.aime{color:#e74c3c;border-color:#e74c3c;}
+.produit-info{padding:0 4px;}
+.produit-categorie{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--or);margin-bottom:4px;}
+.produit-nom{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;margin-bottom:4px;}
+.produit-sous-titre{font-size:12px;color:var(--gris);margin-bottom:10px;}
+.produit-prix{display:flex;align-items:center;gap:10px;}
+.prix-actuel{font-size:17px;font-weight:500;}
+.prix-barre{font-size:13px;color:var(--gris);text-decoration:line-through;}
+.prix-remise{font-size:11px;color:#c0392b;font-weight:500;}
+.banniere-promo{background:var(--noir);padding:80px 40px;text-align:center;position:relative;overflow:hidden;}
+.banniere-promo::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(201,168,76,.12) 0%,transparent 70%);}
+.promo-contenu{position:relative;max-width:700px;margin:0 auto;}
+.promo-eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--or);margin-bottom:16px;}
+.promo-titre{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,6vw,72px);font-weight:300;color:var(--creme);line-height:1.1;margin-bottom:24px;}
+.promo-desc{color:rgba(245,240,232,.6);font-size:14px;line-height:1.7;margin-bottom:40px;font-weight:300;}
+.compte-rebours{display:flex;justify-content:center;gap:32px;margin-bottom:40px;}
+.compte-item{text-align:center;}
+.compte-nombre{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;color:var(--or);line-height:1;display:block;}
+.compte-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,.4);margin-top:4px;display:block;}
+.newsletter{background:var(--gris-clair);padding:80px 40px;text-align:center;}
+.newsletter-inner{max-width:500px;margin:0 auto;}
+.newsletter-titre{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;margin-bottom:12px;}
+.newsletter-desc{color:var(--gris);font-size:14px;margin-bottom:32px;line-height:1.6;}
+.newsletter-form{display:flex;}
+.newsletter-input{flex:1;padding:14px 20px;border:1px solid rgba(10,10,10,.2);background:var(--blanc);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border-color .2s;}
+.newsletter-input:focus{border-color:var(--or);}
+.newsletter-btn{background:var(--noir);color:var(--creme);border:none;padding:14px 28px;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s;}
+.newsletter-btn:hover{background:var(--or);color:var(--noir);}
+footer{background:var(--noir);color:rgba(245,240,232,.6);padding:80px 40px 40px;}
+.footer-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:60px;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;letter-spacing:4px;color:var(--creme);margin-bottom:16px;}
+.footer-logo span{color:var(--or);}
+.footer-desc{font-size:13px;line-height:1.7;margin-bottom:24px;}
+.footer-social{display:flex;gap:12px;}
+.social-btn{width:36px;height:36px;border:1px solid rgba(245,240,232,.2);display:flex;align-items:center;justify-content:center;color:rgba(245,240,232,.6);cursor:pointer;transition:all .2s;font-size:14px;}
+.social-btn:hover{border-color:var(--or);color:var(--or);}
+.footer-titre{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--creme);margin-bottom:20px;}
+.footer-liens{list-style:none;}
+.footer-liens li{margin-bottom:10px;}
+.footer-liens a{font-size:13px;color:rgba(245,240,232,.5);text-decoration:none;transition:color .2s;cursor:pointer;}
+.footer-liens a:hover{color:var(--or);}
+.footer-bas{max-width:1400px;margin:0 auto;padding-top:24px;border-top:1px solid rgba(245,240,232,.08);display:flex;justify-content:space-between;align-items:center;font-size:12px;}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s;}
+.overlay.visible{opacity:1;pointer-events:all;}
+.panier-sidebar{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100vw;background:var(--creme);z-index:201;transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;}
+.panier-sidebar.ouvert{transform:translateX(0);}
+.panier-header{padding:28px 32px;border-bottom:1px solid rgba(10,10,10,.1);display:flex;justify-content:space-between;align-items:center;}
+.panier-titre{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;}
+.btn-fermer{background:none;border:none;cursor:pointer;color:var(--gris);font-size:22px;transition:color .2s;}
+.btn-fermer:hover{color:var(--noir);}
+.panier-items{flex:1;overflow-y:auto;padding:24px 32px;}
+.panier-vide{text-align:center;padding:60px 0;color:var(--gris);}
+.panier-vide-icone{font-size:48px;margin-bottom:16px;opacity:.4;}
+.panier-vide-texte{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;}
+.panier-article{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid rgba(10,10,10,.08);}
+.article-image{width:72px;height:90px;background:var(--gris-clair);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:28px;background-size:cover;background-position:center;}
+.article-infos{flex:1;}
+.article-nom{font-family:'Cormorant Garamond',serif;font-size:17px;margin-bottom:4px;}
+.article-detail{font-size:12px;color:var(--gris);margin-bottom:10px;}
+.article-bas{display:flex;justify-content:space-between;align-items:center;}
+.article-qte{display:flex;align-items:center;gap:8px;}
+.btn-qte{width:24px;height:24px;background:var(--gris-clair);border:none;cursor:pointer;font-size:14px;transition:background .2s;}
+.btn-qte:hover{background:var(--or);}
+.article-prix{font-weight:500;font-size:15px;}
+.btn-suppr{background:none;border:none;cursor:pointer;color:var(--gris);font-size:14px;transition:color .2s;}
+.btn-suppr:hover{color:#c0392b;}
+.panier-bas{padding:24px 32px;border-top:1px solid rgba(10,10,10,.1);}
+.panier-total-ligne{display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px;color:var(--gris);}
+.panier-total-ligne.total{font-size:17px;color:var(--noir);font-weight:500;margin-top:12px;padding-top:12px;border-top:1px solid rgba(10,10,10,.1);margin-bottom:20px;}
+.btn-commander{width:100%;background:var(--noir);color:var(--creme);border:none;padding:16px;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:background .2s;margin-bottom:12px;}
+.btn-commander:hover{background:var(--or);color:var(--noir);}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:300;opacity:0;pointer-events:none;transition:opacity .3s;display:flex;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.visible{opacity:1;pointer-events:all;}
+.modal-produit{background:var(--creme);max-width:900px;width:100%;max-height:90vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;transform:translateY(20px);transition:transform .3s;position:relative;}
+.modal-overlay.visible .modal-produit{transform:translateY(0);}
+.modal-image{background:var(--gris-clair);display:flex;align-items:center;justify-content:center;font-size:120px;min-height:400px;position:relative;background-size:cover;background-position:center;}
+.modal-badge{position:absolute;top:20px;left:20px;background:var(--or);color:var(--noir);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;font-weight:600;}
+.modal-badge.solde{background:#c0392b;color:#fff;}
+.modal-infos{padding:48px 40px;}
+.modal-cat{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--or);margin-bottom:12px;}
+.modal-nom{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;line-height:1.2;margin-bottom:8px;}
+.modal-sous-titre{font-size:13px;color:var(--gris);margin-bottom:20px;}
+.modal-prix{font-size:26px;font-weight:500;margin-bottom:24px;}
+.modal-desc{font-size:13px;color:var(--gris);line-height:1.7;margin-bottom:28px;}
+.taille-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;font-weight:500;}
+.tailles{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+.btn-taille{width:44px;height:44px;border:1px solid rgba(10,10,10,.2);background:transparent;cursor:pointer;font-size:12px;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.btn-taille:hover,.btn-taille.selectionne{background:var(--noir);color:var(--creme);border-color:var(--noir);}
+.modal-actions{display:flex;gap:12px;}
+.btn-modal-panier{flex:1;background:var(--noir);color:var(--creme);border:none;padding:14px;cursor:pointer;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-family:'DM Sans',sans-serif;font-weight:500;transition:background .2s;}
+.btn-modal-panier:hover{background:var(--or);color:var(--noir);}
+.btn-modal-fermer{position:absolute;top:16px;right:16px;background:var(--creme);border:none;cursor:pointer;width:36px;height:36px;font-size:18px;display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:1;}
+.btn-modal-fermer:hover{background:var(--gris-clair);}
+.notif{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--noir);color:var(--creme);padding:14px 28px;font-size:13px;z-index:500;transition:transform .4s ease;display:flex;align-items:center;gap:10px;white-space:nowrap;}
+.notif.visible{transform:translateX(-50%) translateY(0);}
+.notif-icone{color:var(--or);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes scrollPulse{0%,100%{opacity:.4;}50%{opacity:1;}}
+
+/* ── PANNEAU ADMIN ── */
+.admin-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:1000;
+  display:none;flex-direction:column;overflow:hidden;
+}
+.admin-overlay.visible{display:flex;}
+
+/* Login admin */
+.admin-login{
+  display:flex;align-items:center;justify-content:center;
+  flex:1;flex-direction:column;gap:24px;
+}
+.admin-login-box{
+  background:#1a1a1a;padding:48px;width:100%;max-width:400px;text-align:center;
+}
+.admin-login-titre{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--creme);margin-bottom:8px;}
+.admin-login-sous{font-size:12px;color:var(--gris);margin-bottom:32px;letter-spacing:1px;}
+.admin-input{
+  width:100%;padding:12px 16px;background:#111;border:1px solid #333;
+  color:var(--creme);font-family:'DM Sans',sans-serif;font-size:14px;
+  outline:none;margin-bottom:12px;transition:border-color .2s;
+}
+.admin-input:focus{border-color:var(--or);}
+.btn-admin-login{
+  width:100%;background:var(--or);color:var(--noir);border:none;padding:14px;
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-weight:600;transition:background .2s;
+}
+.btn-admin-login:hover{background:var(--or-clair);}
+.admin-login-erreur{color:#e74c3c;font-size:12px;margin-top:8px;display:none;}
+
+/* Dashboard admin */
+.admin-dashboard{display:none;flex-direction:column;height:100%;overflow:hidden;}
+.admin-dashboard.visible{display:flex;}
+
+.admin-header{
+  background:#111;padding:0 32px;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid #222;flex-shrink:0;
+}
+.admin-logo{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--creme);letter-spacing:3px;}
+.admin-logo span{color:var(--or);}
+.admin-header-actions{display:flex;gap:16px;align-items:center;}
+.admin-nav{display:flex;gap:4px;}
+.admin-nav-btn{
+  background:none;border:none;color:rgba(255,255,255,.5);cursor:pointer;
+  padding:8px 16px;font-size:12px;letter-spacing:1px;text-transform:uppercase;
+  font-family:'DM Sans',sans-serif;transition:all .2s;border-bottom:2px solid transparent;
+}
+.admin-nav-btn:hover{color:var(--creme);}
+.admin-nav-btn.actif{color:var(--or);border-bottom-color:var(--or);}
+.btn-deconnexion{background:none;border:1px solid #333;color:var(--gris);padding:6px 14px;font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.btn-deconnexion:hover{border-color:#e74c3c;color:#e74c3c;}
+
+.admin-body{flex:1;overflow-y:auto;padding:32px;}
+
+/* Panneau produits */
+.admin-panel{display:none;}
+.admin-panel.visible{display:block;}
+
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+.stat-card{background:#1a1a1a;padding:24px;border:1px solid #222;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:var(--or);}
+.stat-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gris);margin-top:4px;}
+
+.admin-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;}
+.admin-section-titre{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--creme);}
+.btn-ajouter{background:var(--or);color:var(--noir);border:none;padding:10px 24px;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;transition:background .2s;}
+.btn-ajouter:hover{background:var(--or-clair);}
+
+.admin-table-wrap{overflow-x:auto;}
+.admin-table{width:100%;border-collapse:collapse;}
+.admin-table th{background:#111;color:rgba(255,255,255,.5);font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:12px 16px;text-align:left;border-bottom:1px solid #222;font-weight:400;}
+.admin-table td{padding:14px 16px;border-bottom:1px solid #1a1a1a;color:rgba(255,255,255,.8);font-size:13px;vertical-align:middle;}
+.admin-table tr:hover td{background:rgba(255,255,255,.02);}
+.table-emoji{font-size:28px;}
+.table-thumb{width:50px;height:62px;background:#111;display:inline-flex;align-items:center;justify-content:center;font-size:22px;background-size:cover;background-position:center;}
+.table-badge{padding:3px 10px;font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:600;}
+.badge-nouveau{background:rgba(201,168,76,.2);color:var(--or);}
+.badge-solde{background:rgba(192,57,43,.2);color:#e74c3c;}
+.badge-bestseller{background:rgba(46,204,113,.15);color:#2ecc71;}
+.badge-normal{background:rgba(255,255,255,.05);color:var(--gris);}
+.table-actions{display:flex;gap:8px;}
+.btn-edit{background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);color:var(--or);padding:5px 12px;font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.btn-edit:hover{background:var(--or);color:var(--noir);}
+.btn-delete{background:rgba(192,57,43,.15);border:1px solid rgba(192,57,43,.3);color:#e74c3c;padding:5px 12px;font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.btn-delete:hover{background:#e74c3c;color:#fff;}
+
+/* Formulaire produit */
+.form-modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1100;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.form-modal-overlay.visible{display:flex;}
+.form-modal{
+  background:#1a1a1a;width:100%;max-width:700px;max-height:90vh;
+  overflow-y:auto;padding:40px;position:relative;
+}
+.form-modal-titre{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--creme);margin-bottom:32px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.form-groupe{display:flex;flex-direction:column;gap:8px;}
+.form-groupe.pleine-largeur{grid-column:1/-1;}
+.form-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:400;}
+.form-champ{
+  background:#111;border:1px solid #333;color:var(--creme);
+  padding:12px 16px;font-family:'DM Sans',sans-serif;font-size:14px;
+  outline:none;transition:border-color .2s;width:100%;
+}
+.form-champ:focus{border-color:var(--or);}
+.form-select{
+  background:#111;border:1px solid #333;color:var(--creme);
+  padding:12px 16px;font-family:'DM Sans',sans-serif;font-size:14px;
+  outline:none;appearance:none;cursor:pointer;width:100%;
+}
+.form-select:focus{border-color:var(--or);}
+.form-aide{font-size:11px;color:var(--gris);line-height:1.5;}
+.form-preview{
+  width:80px;height:100px;background:#111;border:1px dashed #333;
+  display:flex;align-items:center;justify-content:center;font-size:36px;
+  background-size:cover;background-position:center;
+}
+.form-actions{display:flex;gap:12px;margin-top:32px;grid-column:1/-1;}
+.btn-sauvegarder{flex:1;background:var(--or);color:var(--noir);border:none;padding:14px;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;transition:background .2s;}
+.btn-sauvegarder:hover{background:var(--or-clair);}
+.btn-annuler{background:transparent;border:1px solid #333;color:var(--gris);padding:14px 24px;font-size:12px;letter-spacing:1px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.btn-annuler:hover{border-color:var(--gris);color:var(--creme);}
+
+/* Paramètres admin */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.settings-card{background:#1a1a1a;padding:28px;border:1px solid #222;}
+.settings-card-titre{font-size:14px;font-weight:500;color:var(--creme);margin-bottom:20px;letter-spacing:.5px;}
+.settings-row{margin-bottom:16px;}
+
+/* Responsive admin */
+@media(max-width:768px){
+  .admin-stats{grid-template-columns:repeat(2,1fr);}
+  .form-grid{grid-template-columns:1fr;}
+  .settings-grid{grid-template-columns:1fr;}
+  .admin-nav{overflow-x:auto;}
+}
+@media(max-width:768px){
+  .header-inner{padding:0 20px;}
+  nav{display:none;}
+  .hero-contenu{padding:0 24px;}
+  .section{padding:60px 20px;}
+  .grille-categories{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto;}
+  .carte-categorie:first-child{grid-row:auto;grid-column:1/3;height:200px;}
+  .carte-categorie{height:160px;}
+  .grille-produits{grid-template-columns:repeat(2,1fr);gap:16px 12px;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
+  .panier-sidebar{width:100vw;}
+  .modal-produit{grid-template-columns:1fr;}
+  .modal-image{min-height:260px;}
+  .footer-bas{flex-direction:column;gap:12px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     BOUTIQUE
+══════════════════════════════════════ -->
+<div id="boutique-vue">
+
+<div class="annonce-barre">✦ Faso Danfani & Koko Danda — Tissés à la main au Burkina Faso &nbsp;·&nbsp; Livraison partout en Afrique ✦</div>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">FASO <span>FANI</span></a>
+    <nav>
+      <a onclick="filtrerCat('all')" class="active" id="nav-all">Tous</a>
+      <a onclick="filtrerCat('danfani')" id="nav-danfani">Faso Danfani</a>
+      <a onclick="filtrerCat('koko')" id="nav-koko">Koko Danda</a>
+      <a onclick="filtrerCat('pret-a-porter')" id="nav-pret-a-porter">Prêt-à-porter</a>
+      <a onclick="filtrerCat('accessoires')" id="nav-accessoires">Accessoires</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-icone" onclick="toast('Recherche — bientôt disponible')" title="Rechercher">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="btn-icone" onclick="ouvrirPanier()" title="Panier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="badge-panier" id="badge-panier">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-contenu">
+    <p class="hero-eyebrow">Faso Danfani · Koko Danda — Burkina Faso</p>
+    <h1 class="hero-titre">L'Authenticité<br><em>du Fil à Porter</em></h1>
+    <p class="hero-sous-titre">Pagnes traditionnels tissés à la main par nos artisans burkinabè. Chaque mètre raconte une histoire, chaque motif porte une signification.</p>
+    <div class="hero-actions">
+      <button class="btn-primaire" onclick="document.getElementById('produits').scrollIntoView({behavior:'smooth'})">Voir nos Pagnes</button>
+      <button class="btn-secondaire" onclick="filtrerTag('soldes',null)">Promotions en Cours</button>
+    </div>
+  </div>
+  <div class="hero-scroll">Défiler</div>
+</section>
+
+<div class="section">
+  <div class="section-entete">
+    <h2 class="section-titre">Nos <em>Univers</em></h2>
+    <button class="lien-voir-tout" onclick="filtrerCat('all')">Voir tout →</button>
+  </div>
+  <div class="grille-categories">
+    <div class="carte-categorie" onclick="filtrerCat('danfani')">
+      <div class="carte-categorie-bg cat-femme"></div>
+      <div class="cat-motif">🧵</div>
+      <div class="carte-categorie-info"><div class="cat-label">Tissage traditionnel</div><div class="cat-nom">Faso Danfani</div><div class="cat-nb" id="nb-danfani">0 articles</div></div>
+    </div>
+    <div class="carte-categorie" onclick="filtrerCat('koko')">
+      <div class="carte-categorie-bg cat-homme"></div>
+      <div class="cat-motif">🪡</div>
+      <div class="carte-categorie-info"><div class="cat-label">Pagne imprimé</div><div class="cat-nom">Koko Danda</div><div class="cat-nb" id="nb-koko">0 articles</div></div>
+    </div>
+    <div class="carte-categorie" onclick="filtrerCat('pret-a-porter')">
+      <div class="carte-categorie-bg cat-enfant"></div>
+      <div class="cat-motif">👗</div>
+      <div class="carte-categorie-info"><div class="cat-label">Confection</div><div class="cat-nom">Prêt-à-porter</div><div class="cat-nb" id="nb-pret-a-porter">0 articles</div></div>
+    </div>
+    <div class="carte-categorie" onclick="filtrerCat('accessoires')">
+      <div class="carte-categorie-bg cat-accessoires"></div>
+      <div class="cat-motif">👜</div>
+      <div class="carte-categorie-info"><div class="cat-label">Maroquinerie</div><div class="cat-nom">Accessoires</div><div class="cat-nb" id="nb-accessoires">0 articles</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="produits" style="padding-top:20px">
+  <div class="section-entete">
+    <h2 class="section-titre" id="titre-produits">Nos <em>Produits</em></h2>
+  </div>
+  <div class="filtres" id="filtres">
+    <button class="btn-filtre actif" onclick="filtrerTag('all',this)">Tous</button>
+    <button class="btn-filtre" onclick="filtrerTag('nouveaute',this)">Nouveautés</button>
+    <button class="btn-filtre" onclick="filtrerTag('soldes',this)">Promotions</button>
+    <button class="btn-filtre" onclick="filtrerTag('bestseller',this)">Best-sellers</button>
+  </div>
+  <div class="grille-produits" id="grille-produits"></div>
+</div>
+
+<div class="banniere-promo">
+  <div class="promo-contenu">
+    <p class="promo-eyebrow">✦ Vente Flash ✦</p>
+    <h2 class="promo-titre">Jusqu'à<br>50% de Réduction</h2>
+    <p class="promo-desc">Profitez de nos offres exceptionnelles sur une sélection de pièces exclusives.</p>
+    <div class="compte-rebours">
+      <div class="compte-item"><span class="compte-nombre" id="cpt-h">00</span><span class="compte-label">Heures</span></div>
+      <div class="compte-item"><span class="compte-nombre" id="cpt-m">00</span><span class="compte-label">Minutes</span></div>
+      <div class="compte-item"><span class="compte-nombre" id="cpt-s">00</span><span class="compte-label">Secondes</span></div>
+    </div>
+    <button class="btn-primaire" onclick="filtrerTag('soldes',null)">Voir les Promotions</button>
+  </div>
+</div>
+
+<div class="newsletter">
+  <div class="newsletter-inner">
+    <h2 class="newsletter-titre">Restez Informé(e)</h2>
+    <p class="newsletter-desc">Inscrivez-vous et recevez en avant-première nos nouvelles collections et offres exclusives.</p>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="Votre adresse email" id="email-nl">
+      <button class="newsletter-btn" onclick="inscrire()">S'inscrire</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">FASO <span>FANI</span></div>
+      <p class="footer-desc">Votre boutique de pagnes traditionnels burkinabè. Faso Danfani et Koko Danda tissés à la main par nos artisans, livrés partout en Afrique.</p>
+      <div class="footer-social">
+        <div class="social-btn">f</div><div class="social-btn">ig</div>
+        <div class="social-btn">tw</div><div class="social-btn">wa</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-titre">Boutique</div>
+      <ul class="footer-liens">
+        <li><a onclick="filtrerCat('danfani')">Faso Danfani</a></li>
+        <li><a onclick="filtrerCat('koko')">Koko Danda</a></li>
+        <li><a onclick="filtrerCat('pret-a-porter')">Prêt-à-porter</a></li>
+        <li><a onclick="filtrerCat('accessoires')">Accessoires</a></li>
+        <li><a onclick="filtrerTag('soldes',null)">Promotions</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-titre">Service Client</div>
+      <ul class="footer-liens">
+        <li><a>Mon Compte</a></li><li><a>Suivi Commande</a></li>
+        <li><a>Livraisons & Retours</a></li><li><a>Guide des Tailles</a></li><li><a>Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-titre">Informations</div>
+      <ul class="footer-liens">
+        <li><a>À Propos</a></li><li><a>Mentions Légales</a></li>
+        <li><a>Confidentialité</a></li><li><a>CGV</a></li><li><a>Blog Mode</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bas">
+    <span>© 2025 Faso Fani — Tous droits réservés</span>
+    <span>💳 Mobile Money · Wave · Orange Money · Visa</span>
+  </div>
+</footer>
+
+<!-- Panier sidebar -->
+<div class="overlay" id="overlay" onclick="fermerPanier()"></div>
+<div class="panier-sidebar" id="panier-sidebar">
+  <div class="panier-header">
+    <div class="panier-titre">Mon Panier</div>
+    <button class="btn-fermer" onclick="fermerPanier()">✕</button>
+  </div>
+  <div class="panier-items" id="panier-items"></div>
+  <div class="panier-bas" id="panier-bas" style="display:none">
+    <div class="panier-total-ligne"><span>Sous-total</span><span id="sous-total">0 FCFA</span></div>
+    <div class="panier-total-ligne"><span>Livraison</span><span>Calculée à la caisse</span></div>
+    <div class="panier-total-ligne total"><span>Total</span><span id="total-panier">0 FCFA</span></div>
+    <button class="btn-commander" onclick="commander()">Passer la Commande</button>
+    <button style="width:100%;background:none;border:none;cursor:pointer;color:var(--gris);font-size:12px;padding:8px;font-family:'DM Sans',sans-serif" onclick="fermerPanier()">Continuer les achats</button>
+  </div>
+</div>
+
+<!-- Modal produit -->
+<div class="modal-overlay" id="modal-overlay" onclick="fermerModalClic(event)">
+  <div class="modal-produit">
+    <div class="modal-image" id="modal-image">
+      <div id="modal-emoji" style="font-size:120px"></div>
+      <div class="modal-badge" id="modal-badge" style="display:none"></div>
+      <button class="btn-modal-fermer" onclick="fermerModal()">✕</button>
+    </div>
+    <div class="modal-infos">
+      <div class="modal-cat" id="modal-cat"></div>
+      <h2 class="modal-nom" id="modal-nom"></h2>
+      <div class="modal-sous-titre" id="modal-stitre"></div>
+      <div class="modal-prix" id="modal-prix"></div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="taille-label">Taille</div>
+      <div class="tailles" id="modal-tailles"></div>
+      <div class="modal-actions">
+        <button class="btn-modal-panier" onclick="ajouterModal()">Ajouter au Panier</button>
+        <button class="btn-favoris" id="btn-fav-modal" onclick="toggleFavModal()">♡</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast notif -->
+<div class="notif" id="notif-bar">
+  <span class="notif-icone">✓</span>
+  <span id="notif-texte">Article ajouté</span>
+</div>
+
+<!-- Accès admin : tapoter le logo 7 fois rapidement -->
+<script>
+(function(){
+  // Tap x7 sur le logo (mobile)
+  let taps=0, timer;
+  document.addEventListener('DOMContentLoaded',()=>{
+    const logo=document.querySelector('.logo');
+    if(!logo)return;
+    logo.addEventListener('click',()=>{
+      taps++;
+      clearTimeout(timer);
+      if(taps>=7){ taps=0; ouvrirAdmin(); return; }
+      timer=setTimeout(()=>{ taps=0; },1500);
+    });
+  });
+  // Raccourci clavier A+D+M (PC)
+  const touches={};
+  document.addEventListener('keydown',e=>{
+    touches[e.key.toLowerCase()]=true;
+    if(touches['a']&&touches['d']&&touches['m']) ouvrirAdmin();
+  });
+  document.addEventListener('keyup',e=>{ delete touches[e.key.toLowerCase()]; });
+})();
+</script>
+
+</div><!-- fin boutique-vue -->
+
+
+<!-- ══════════════════════════════════════
+     PANNEAU ADMIN
+══════════════════════════════════════ -->
+<div class="admin-overlay" id="admin-overlay">
+
+  <!-- Écran de connexion -->
+  <div class="admin-login" id="admin-login">
+    <div class="admin-login-box">
+      <div style="font-size:40px;margin-bottom:16px">🔐</div>
+      <div class="admin-login-titre">Espace Admin</div>
+      <div class="admin-login-sous">Réservé au gérant de la boutique</div>
+      <input type="password" class="admin-input" id="admin-mdp" placeholder="Mot de passe" onkeydown="if(event.key==='Enter')verifierMdp()">
+      <button class="btn-admin-login" onclick="verifierMdp()">Accéder →</button>
+      <div class="admin-login-erreur" id="admin-erreur">❌ Mot de passe incorrect</div>
+      <div style="margin-top:20px">
+        <button onclick="fermerAdmin()" style="background:none;border:none;color:var(--gris);cursor:pointer;font-size:12px;font-family:'DM Sans',sans-serif">← Retour à la boutique</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="admin-dashboard" id="admin-dashboard">
+    <div class="admin-header">
+      <div class="admin-logo">FASO <span>FANI</span> <span style="font-size:12px;color:var(--gris);letter-spacing:1px;font-family:'DM Sans',sans-serif">— Admin</span></div>
+      <div class="admin-nav">
+        <button class="admin-nav-btn actif" onclick="afficherPanel('produits',this)">📦 Produits</button>
+        <button class="admin-nav-btn" onclick="afficherPanel('parametres',this)">⚙️ Paramètres</button>
+        <button class="admin-nav-btn" onclick="afficherPanel('aide',this)">❓ Aide</button>
+      </div>
+      <div class="admin-header-actions">
+        <button class="btn-deconnexion" onclick="fermerAdmin()">← Boutique</button>
+      </div>
+    </div>
+
+    <div class="admin-body">
+
+      <!-- Panel Produits -->
+      <div class="admin-panel visible" id="panel-produits">
+        <div class="admin-stats" id="admin-stats"></div>
+        <div class="admin-toolbar">
+          <div class="admin-section-titre">Gestion des Produits</div>
+          <button class="btn-ajouter" onclick="ouvrirFormulaire(null)">+ Ajouter un habit</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="admin-table">
+            <thead>
+              <tr>
+                <th>Article</th>
+                <th>Nom</th>
+                <th>Catégorie</th>
+                <th>Prix</th>
+                <th>Ancien Prix</th>
+                <th>Statut</th>
+                <th>Tailles</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Panel Paramètres -->
+      <div class="admin-panel" id="panel-parametres">
+        <div class="admin-section-titre" style="color:var(--creme);margin-bottom:28px">Paramètres de la Boutique</div>
+        <div class="settings-grid">
+          <div class="settings-card">
+            <div class="settings-card-titre">Changer le mot de passe admin</div>
+            <div class="settings-row">
+              <div class="form-label" style="color:var(--gris);font-size:11px;margin-bottom:8px;">Mot de passe actuel</div>
+              <input type="password" class="form-champ" id="mdp-actuel" placeholder="Votre mot de passe actuel">
+            </div>
+            <div class="settings-row">
+              <div class="form-label" style="color:var(--gris);font-size:11px;margin-bottom:8px;">Nouveau mot de passe</div>
+              <input type="password" class="form-champ" id="mdp-nouveau" placeholder="Nouveau mot de passe">
+            </div>
+            <div class="settings-row">
+              <div class="form-label" style="color:var(--gris);font-size:11px;margin-bottom:8px;">Confirmer</div>
+              <input type="password" class="form-champ" id="mdp-confirm" placeholder="Confirmer le nouveau">
+            </div>
+            <button class="btn-sauvegarder" style="margin-top:16px" onclick="changerMdp()">Mettre à jour</button>
+          </div>
+          <div class="settings-card">
+            <div class="settings-card-titre">Informations boutique</div>
+            <div class="settings-row">
+              <div class="form-label" style="color:var(--gris);font-size:11px;margin-bottom:8px;">Nom de la boutique</div>
+              <input type="text" class="form-champ" id="param-nom" value="Faso Fani">
+            </div>
+            <div class="settings-row">
+              <div class="form-label" style="color:var(--gris);font-size:11px;margin-bottom:8px;">Annonce en haut du site</div>
+              <input type="text" class="form-champ" id="param-annonce" value="Faso Danfani &amp; Koko Danda — Tissés à la main au Burkina Faso · Livraison partout en Afrique">
+            </div>
+            <div class="settings-row">
+              <div class="form-label" style="color:var(--gris);font-size:11px;margin-bottom:8px;">📱 Numéro WhatsApp pour les commandes</div>
+              <input type="tel" class="form-champ" id="param-whatsapp" placeholder="Ex: +22670000000" style="margin-bottom:6px">
+              <div style="color:var(--gris);font-size:11px;line-height:1.5">Avec l'indicatif pays. Ex: +226 pour le Burkina, +243 pour la RDC.<br>Les clients seront redirigés vers ce numéro pour payer.</div>
+            </div>
+            <button class="btn-sauvegarder" style="margin-top:16px" onclick="sauvegarderParams()">Sauvegarder</button>
+          </div>
+          <div class="settings-card">
+            <div class="settings-card-titre">Données</div>
+            <p style="color:var(--gris);font-size:13px;margin-bottom:20px;line-height:1.6">Toutes les modifications sont sauvegardées automatiquement dans le navigateur. Si vous changez d'ordinateur, exportez vos données.</p>
+            <button class="btn-sauvegarder" onclick="exporterDonnees()" style="margin-bottom:10px">📥 Exporter les produits (JSON)</button>
+            <div style="margin-top:12px">
+              <div class="form-label" style="color:var(--gris);font-size:11px;margin-bottom:8px;">Importer des produits (JSON)</div>
+              <input type="file" id="fichier-import" accept=".json" onchange="importerDonnees(event)" style="color:var(--gris);font-size:12px;">
+            </div>
+          </div>
+          <div class="settings-card">
+            <div class="settings-card-titre">Réinitialisation</div>
+            <p style="color:var(--gris);font-size:13px;margin-bottom:20px;line-height:1.6">Revenir aux produits d'exemple par défaut. Attention : vos produits actuels seront supprimés.</p>
+            <button onclick="reinitialiser()" style="background:rgba(192,57,43,.2);border:1px solid rgba(192,57,43,.4);color:#e74c3c;padding:10px 20px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:1px;">⚠️ Réinitialiser les produits</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Aide -->
+      <div class="admin-panel" id="panel-aide">
+        <div class="admin-section-titre" style="color:var(--creme);margin-bottom:28px">Guide d'utilisation</div>
+        <div style="display:grid;gap:20px;max-width:800px;">
+          <div style="background:#1a1a1a;padding:28px;border:1px solid #222;">
+            <div style="color:var(--or);font-size:14px;font-weight:600;margin-bottom:12px;">📦 Ajouter un habit</div>
+            <ol style="color:rgba(255,255,255,.7);font-size:13px;line-height:2;padding-left:20px;">
+              <li>Cliquez sur le bouton <strong style="color:var(--or)">+ Ajouter un habit</strong></li>
+              <li>Remplissez le nom, la description, le prix</li>
+              <li>Choisissez la catégorie (Femme / Homme / Enfant / Accessoires)</li>
+              <li>Entrez les tailles disponibles, séparées par des virgules (ex: S, M, L, XL)</li>
+              <li>Pour une photo : copiez le lien d'une image depuis internet et collez-le dans "URL de l'image". Sinon choisissez un emoji.</li>
+              <li>Cliquez <strong style="color:var(--or)">Sauvegarder</strong> — l'article apparaît immédiatement sur la boutique ✅</li>
+            </ol>
+          </div>
+          <div style="background:#1a1a1a;padding:28px;border:1px solid #222;">
+            <div style="color:var(--or);font-size:14px;font-weight:600;margin-bottom:12px;">✏️ Modifier ou supprimer un habit</div>
+            <ol style="color:rgba(255,255,255,.7);font-size:13px;line-height:2;padding-left:20px;">
+              <li>Dans le tableau des produits, trouvez l'article voulu</li>
+              <li>Cliquez <strong style="color:var(--or)">Modifier</strong> pour changer les infos</li>
+              <li>Cliquez <strong style="color:#e74c3c">Supprimer</strong> pour retirer l'article de la boutique</li>
+            </ol>
+          </div>
+          <div style="background:#1a1a1a;padding:28px;border:1px solid #222;">
+            <div style="color:var(--or);font-size:14px;font-weight:600;margin-bottom:12px;">🔑 Mot de passe par défaut</div>
+            <p style="color:rgba(255,255,255,.7);font-size:13px;line-height:1.7;">Le mot de passe par défaut est <strong style="color:var(--or);font-size:16px;">admin123</strong>. Changez-le dans Paramètres → Changer le mot de passe dès que possible.</p>
+          </div>
+          <div style="background:#1a1a1a;padding:28px;border:1px solid #222;">
+            <div style="color:var(--or);font-size:14px;font-weight:600;margin-bottom:12px;">💾 Sauvegarde des données</div>
+            <p style="color:rgba(255,255,255,.7);font-size:13px;line-height:1.7;">Les produits sont sauvegardés dans le navigateur. Si vous voulez transférer vos données sur un autre ordinateur, utilisez <strong style="color:var(--or)">Exporter → Importer</strong> dans les Paramètres.</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- fin admin-body -->
+  </div><!-- fin admin-dashboard -->
+
+</div><!-- fin admin-overlay -->
+
+
+<!-- Formulaire ajout/modif produit -->
+<div class="form-modal-overlay" id="form-modal-overlay" onclick="fermerFormClic(event)">
+  <div class="form-modal" id="form-modal">
+    <div class="form-modal-titre" id="form-modal-titre">Ajouter un habit</div>
+    <div class="form-grid">
+      <div class="form-groupe">
+        <label class="form-label">Nom de l'article *</label>
+        <input type="text" class="form-champ" id="f-nom" placeholder="Ex: Robe Évasée Florale">
+      </div>
+      <div class="form-groupe">
+        <label class="form-label">Sous-titre</label>
+        <input type="text" class="form-champ" id="f-sous" placeholder="Ex: Tissu wax premium">
+      </div>
+      <div class="form-groupe">
+        <label class="form-label">Catégorie *</label>
+        <select class="form-select" id="f-cat">
+          <option value="danfani">Faso Danfani</option>
+          <option value="koko">Koko Danda</option>
+          <option value="pret-a-porter">Prêt-à-porter</option>
+          <option value="accessoires">Accessoires</option>
+        </select>
+      </div>
+      <div class="form-groupe">
+        <label class="form-label">Statut</label>
+        <select class="form-select" id="f-tag">
+          <option value="normal">Normal</option>
+          <option value="nouveaute">Nouveauté</option>
+          <option value="bestseller">Best-seller</option>
+          <option value="soldes">Promotion</option>
+        </select>
+      </div>
+      <div class="form-groupe">
+        <label class="form-label">Prix (FCFA) *</label>
+        <input type="number" class="form-champ" id="f-prix" placeholder="Ex: 25000">
+      </div>
+      <div class="form-groupe">
+        <label class="form-label">Ancien prix (si promo)</label>
+        <input type="number" class="form-champ" id="f-prix-barre" placeholder="Laisser vide si pas de promo">
+      </div>
+      <div class="form-groupe pleine-largeur">
+        <label class="form-label">Tailles disponibles *</label>
+        <input type="text" class="form-champ" id="f-tailles" placeholder="Ex: XS, S, M, L, XL   ou   36, 37, 38, 39   ou   Unique">
+        <span class="form-aide">Séparez les tailles par des virgules</span>
+      </div>
+      <div class="form-groupe pleine-largeur">
+        <label class="form-label">Description</label>
+        <textarea class="form-champ" id="f-desc" rows="3" placeholder="Décrivez l'article..." style="resize:vertical"></textarea>
+      </div>
+      <div class="form-groupe pleine-largeur">
+        <label class="form-label">Photo de l'article</label>
+        <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;">
+          <div>
+            <div style="color:var(--gris);font-size:11px;margin-bottom:8px;">URL d'une image (copiez le lien d'une photo)</div>
+            <input type="url" class="form-champ" id="f-image" placeholder="https://..." oninput="previewImage()" style="min-width:300px">
+            <div class="form-aide" style="margin-top:6px">Ou choisissez un emoji ci-dessous :</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px" id="emoji-picker">
+              👗 👘 🩱 🩲 🧥 👔 👕 👖 👚 🧣 🧤 🧦 👗 👙 🩴 👠 👡 👢 👜 👝 🎒 💼 ⌚ 💍 👒 🎩 🧢 👑
+            </div>
+          </div>
+          <div>
+            <div style="color:var(--gris);font-size:11px;margin-bottom:8px;">Aperçu</div>
+            <div class="form-preview" id="f-preview">👗</div>
+          </div>
+        </div>
+      </div>
+      <div class="form-groupe" id="f-emoji-groupe">
+        <label class="form-label">Emoji (si pas de photo)</label>
+        <input type="text" class="form-champ" id="f-emoji" placeholder="👗" maxlength="4" oninput="previewEmoji()">
+      </div>
+      <div class="form-actions">
+        <button class="btn-sauvegarder" onclick="sauvegarderProduit()">✓ Sauvegarder</button>
+        <button class="btn-annuler" onclick="fermerFormulaire()">Annuler</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══ DONNÉES PAR DÉFAUT ═══
+const PRODUITS_DEFAUT = [
+  {id:1,nom:"Faso Danfani Bleu Royal",sous:"Bande 1m × 5m — Tissage serré",cat:"danfani",tag:"bestseller",emoji:"🧵",image:"",prix:8500,prixB:null,tailles:["1m","2m","3m","5m","10m"],desc:"Faso Danfani authentique en coton pur, tissé à la main sur métier traditionnel. Bleu royal sobre et élégant, idéal pour boubous et tenues de cérémonie."},
+  {id:2,nom:"Faso Danfani Rayé Multicolore",sous:"Motifs traditionnels — Coton pur",cat:"danfani",tag:"nouveaute",emoji:"🧵",image:"",prix:9000,prixB:null,tailles:["1m","2m","3m","5m","10m"],desc:"Rayures colorées typiques du Burkina. Ce Faso Danfani alterne rouge, vert et or pour un résultat festif et authentique."},
+  {id:3,nom:"Faso Danfani Blanc Cassé",sous:"Ceremonial — Finition fine",cat:"danfani",tag:"nouveaute",emoji:"🧵",image:"",prix:9500,prixB:null,tailles:["1m","2m","3m","5m","10m"],desc:"Pièce blanche de prestige pour les grandes occasions. Tissage dense et fin, texture douce au toucher."},
+  {id:4,nom:"Koko Danda Savane",sous:"Imprimé — Motifs faune africaine",cat:"koko",tag:"bestseller",emoji:"🪡",image:"",prix:6500,prixB:8000,tailles:["1m","2m","3m","5m","6m"],desc:"Koko Danda aux motifs de la savane burkinabè — éléphants, baobabs et formes géométriques. Idéal pour robes et tenues décontractées."},
+  {id:5,nom:"Koko Danda Orange Festif",sous:"Couleur vive — Usage quotidien",cat:"koko",tag:"soldes",emoji:"🪡",image:"",prix:5500,prixB:7500,tailles:["1m","2m","3m","5m","6m"],desc:"Orange vif avec motifs géométriques discrets. Un classique de la mode burkinabè pour les fêtes et cérémonies."},
+  {id:6,nom:"Koko Danda Indigo & Or",sous:"Combinaison prestige",cat:"koko",tag:"nouveaute",emoji:"🪡",image:"",prix:7000,prixB:null,tailles:["1m","2m","3m","5m","6m"],desc:"Mariage subtil entre l'indigo profond et les reflets dorés. Ce Koko Danda est pensé pour les tenues de gala."},
+  {id:7,nom:"Boubou Faso Danfani — Femme",sous:"Confectionné sur mesure",cat:"pret-a-porter",tag:"bestseller",emoji:"👗",image:"",prix:25000,prixB:32000,tailles:["S","M","L","XL","XXL"],desc:"Boubou femme confectionné dans un Faso Danfani de première qualité. Coupe ample et fluide, broderies main sur le col et les poignets."},
+  {id:8,nom:"Ensemble Bazin Homme",sous:"3 pièces — Tissu bazin riche",cat:"pret-a-porter",tag:"nouveaute",emoji:"🫅",image:"",prix:35000,prixB:null,tailles:["S","M","L","XL","XXL"],desc:"Grand ensemble 3 pièces (boubou, pantalon, bonnet) en bazin riche brodé à la main. Pièce de prestige pour cérémonies et mariages."},
+  {id:9,nom:"Robe Koko Danda Moderne",sous:"Coupe contemporaine",cat:"pret-a-porter",tag:"nouveaute",emoji:"💃",image:"",prix:18000,prixB:null,tailles:["XS","S","M","L","XL"],desc:"Robe droite mi-longue taillée dans un Koko Danda sélectionné. Associe tradition et modernité pour femme active."},
+  {id:10,nom:"Sac Tissé Faso Danfani",sous:"Artisanat local — Fait main",cat:"accessoires",tag:"bestseller",emoji:"👜",image:"",prix:12000,prixB:15000,tailles:["Unique"],desc:"Sac à main tissé en Faso Danfani, renforcé cuir véritable. Chaque pièce est unique, création d'artisans de Ouagadougou."},
+  {id:11,nom:"Koko Danda Vert Foncé",sous:"Sobre et chic",cat:"koko",tag:"soldes",emoji:"🪡",image:"",prix:5000,prixB:7000,tailles:["1m","2m","3m","5m","6m"],desc:"Koko Danda vert forêt aux motifs discrets. Parfait pour des tenues sobres et élégantes de tous les jours."},
+  {id:12,nom:"Chaussures Tissu Danfani",sous:"Artisanat cordonnerie locale",cat:"accessoires",tag:"nouveaute",emoji:"👞",image:"",prix:14000,prixB:null,tailles:["40","41","42","43","44","45"],desc:"Chaussures basses en Faso Danfani avec semelle cuir. Confortables et originales, à porter avec n'importe quelle tenue."},
+];
+
+// ═══ PERSISTANCE ═══
+function chargerProduits(){
+  const s = localStorage.getItem('fasofani_produits');
+  return s ? JSON.parse(s) : JSON.parse(JSON.stringify(PRODUITS_DEFAUT));
+}
+function sauvegarder(liste){
+  localStorage.setItem('fasofani_produits', JSON.stringify(liste));
+}
+
+let produits = chargerProduits();
+let panier=[], favoris=[], produitActuel=null, tailleSelectionnee='';
+let filtreCat='all', filtreTagActuel='all', modeEdit=null;
+let nextId = Math.max(...produits.map(p=>p.id),0)+1;
+
+// ═══ BADGE PRODUIT ═══
+function getBadge(p){
+  if(p.tag==='soldes'||p.prixB) return {label:'SOLDE',cls:'solde'};
+  if(p.tag==='nouveaute') return {label:'Nouveau',cls:'nouveau'};
+  if(p.tag==='bestseller') return {label:'⭐',cls:'bestseller'};
+  return null;
+}
+
+// ═══ RENDU BOUTIQUE ═══
+function renderProduits(){
+  const g=document.getElementById('grille-produits');
+  let liste=produits;
+  if(filtreCat!=='all') liste=liste.filter(p=>p.cat===filtreCat);
+  if(filtreTagActuel!=='all') liste=liste.filter(p=>p.tag===filtreTagActuel);
+  if(!liste.length){
+    g.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--gris)"><div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300">Aucun article trouvé</div></div>`;
+    return;
+  }
+  g.innerHTML=liste.map(p=>{
+    const aime=favoris.includes(p.id);
+    const rem=p.prixB?Math.round((1-p.prix/p.prixB)*100):0;
+    const badge=getBadge(p);
+    const imgStyle=p.image?`background-image:url('${p.image}');`:'';
+    const catLabel={'danfani':'Faso Danfani','koko':'Koko Danda','pret-a-porter':'Prêt-à-porter','accessoires':'Accessoires'}[p.cat]||p.cat;
+    return `<div class="carte-produit" onclick="ouvrirModal(${p.id})">
+      <div class="produit-image-wrap">
+        ${p.image
+          ? `<div class="produit-image-photo" style="${imgStyle}"></div>`
+          : `<div class="produit-image-bg">${p.emoji||'🧵'}</div>`}
+        ${badge?`<div class="produit-badge ${badge.cls}">${badge.label}</div>`:''}
+        <div class="produit-actions-hover">
+          <button class="btn-ajout-panier" onclick="event.stopPropagation();ajouterPanier(${p.id},null)">+ Panier</button>
+          <button class="btn-favoris${aime?' aime':''}" onclick="event.stopPropagation();toggleFav(${p.id},this)">${aime?'♥':'♡'}</button>
+        </div>
+      </div>
+      <div class="produit-info">
+        <div class="produit-categorie">${catLabel}</div>
+        <div class="produit-nom">${p.nom}</div>
+        <div class="produit-sous-titre">${p.sous||''}</div>
+        <div class="produit-prix">
+          <span class="prix-actuel">${p.prix.toLocaleString('fr-FR')} FCFA</span>
+          ${p.prixB?`<span class="prix-barre">${p.prixB.toLocaleString('fr-FR')} FCFA</span><span class="prix-remise">−${rem}%</span>`:''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Compteurs catégories
+  ['danfani','koko','pret-a-porter','accessoires'].forEach(c=>{
+    const el=document.getElementById('nb-'+c);
+    if(el) el.textContent=produits.filter(p=>p.cat===c).length+' articles';
+  });
+}
+
+function filtrerCat(cat){
+  filtreCat=cat; filtreTagActuel='all';
+  document.querySelectorAll('#filtres .btn-filtre').forEach(b=>b.classList.remove('actif'));
+  document.querySelector('#filtres .btn-filtre').classList.add('actif');
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  const el=document.getElementById('nav-'+cat);if(el)el.classList.add('active');
+  const t={all:'Nos <em>Pagnes & Tenues</em>',danfani:'Faso <em>Danfani</em>',koko:'Koko <em>Danda</em>','pret-a-porter':'Prêt-à-<em>Porter</em>',accessoires:'Nos <em>Accessoires</em>'};
+  document.getElementById('titre-produits').innerHTML=t[cat]||'Nos <em>Pagnes</em>';
+  renderProduits();
+  document.getElementById('produits').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function filtrerTag(tag,btn){
+  filtreTagActuel=tag;
+  document.querySelectorAll('#filtres .btn-filtre').forEach(b=>b.classList.remove('actif'));
+  if(btn)btn.classList.add('actif');
+  renderProduits();
+  document.getElementById('produits').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ═══ MODAL PRODUIT ═══
+function ouvrirModal(id){
+  const p=produits.find(x=>x.id===id);if(!p)return;
+  produitActuel=p; tailleSelectionnee='';
+  const imgEl=document.getElementById('modal-image');
+  document.getElementById('modal-emoji').textContent=p.image?'':p.emoji||'👗';
+  if(p.image){imgEl.style.backgroundImage=`url('${p.image}')`;document.getElementById('modal-emoji').style.display='none';}
+  else{imgEl.style.backgroundImage='';document.getElementById('modal-emoji').style.display='block';}
+  const catLabel2={'danfani':'Faso Danfani','koko':'Koko Danda','pret-a-porter':'Prêt-à-porter','accessoires':'Accessoires'}[p.cat]||p.cat;
+  document.getElementById('modal-cat').textContent=catLabel2;
+  document.getElementById('modal-nom').textContent=p.nom;
+  document.getElementById('modal-stitre').textContent=p.sous||'';
+  document.getElementById('modal-desc').textContent=p.desc||'';
+  const b=document.getElementById('modal-badge');
+  const badge=getBadge(p);
+  if(badge){b.textContent=badge.label;b.style.display='block';b.className='modal-badge '+badge.cls;}
+  else b.style.display='none';
+  let ph=`<span>${p.prix.toLocaleString('fr-FR')} FCFA</span>`;
+  if(p.prixB)ph+=` <span style="font-size:18px;color:var(--gris);text-decoration:line-through;font-weight:300">${p.prixB.toLocaleString('fr-FR')} FCFA</span>`;
+  document.getElementById('modal-prix').innerHTML=ph;
+  document.getElementById('modal-tailles').innerHTML=(p.tailles||[]).map(t=>`<button class="btn-taille" onclick="selTaille('${t}',this)">${t}</button>`).join('');
+  const bf=document.getElementById('btn-fav-modal');
+  bf.textContent=favoris.includes(p.id)?'♥':'♡';
+  bf.className='btn-favoris'+(favoris.includes(p.id)?' aime':'');
+  document.getElementById('modal-overlay').classList.add('visible');
+  document.body.style.overflow='hidden';
+}
+function fermerModal(){document.getElementById('modal-overlay').classList.remove('visible');document.body.style.overflow='';}
+function fermerModalClic(e){if(e.target===document.getElementById('modal-overlay'))fermerModal();}
+function selTaille(t,btn){tailleSelectionnee=t;document.querySelectorAll('#modal-tailles .btn-taille').forEach(b=>b.classList.remove('selectionne'));btn.classList.add('selectionne');}
+function ajouterModal(){if(!produitActuel)return;ajouterPanier(produitActuel.id,tailleSelectionnee||produitActuel.tailles[0]);fermerModal();}
+
+// ═══ PANIER ═══
+function ajouterPanier(id,taille){
+  const p=produits.find(x=>x.id===id);if(!p)return;
+  const t=taille||p.tailles[0];
+  const cle=`${id}-${t}`;
+  const ex=panier.find(x=>x.cle===cle);
+  if(ex)ex.qte++;
+  else panier.push({cle,id,nom:p.nom,emoji:p.emoji||'👗',image:p.image||'',prix:p.prix,taille:t,qte:1});
+  updatePanier();toast(`${p.nom} ajouté au panier`);
+}
+function updatePanier(){
+  const total=panier.reduce((s,x)=>s+x.prix*x.qte,0);
+  const nb=panier.reduce((s,x)=>s+x.qte,0);
+  const badge=document.getElementById('badge-panier');
+  badge.textContent=nb;badge.style.display=nb>0?'flex':'none';
+  const items=document.getElementById('panier-items');
+  const bas=document.getElementById('panier-bas');
+  if(!panier.length){
+    items.innerHTML=`<div class="panier-vide"><div class="panier-vide-icone">🛍️</div><div class="panier-vide-texte">Votre panier est vide</div></div>`;
+    bas.style.display='none';return;
+  }
+  items.innerHTML=panier.map(a=>{
+    const imgStyle=a.image?`background-image:url('${a.image}');background-size:cover;`:'';
+    return `<div class="panier-article">
+      <div class="article-image" style="${imgStyle}">${a.image?'':a.emoji}</div>
+      <div class="article-infos">
+        <div class="article-nom">${a.nom}</div>
+        <div class="article-detail">Taille: ${a.taille}</div>
+        <div class="article-bas">
+          <div class="article-qte">
+            <button class="btn-qte" onclick="chgQte('${a.cle}',-1)">−</button>
+            <span>${a.qte}</span>
+            <button class="btn-qte" onclick="chgQte('${a.cle}',1)">+</button>
+          </div>
+          <span class="article-prix">${(a.prix*a.qte).toLocaleString('fr-FR')} FCFA</span>
+          <button class="btn-suppr" onclick="supprimer('${a.cle}')">✕</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('sous-total').textContent=total.toLocaleString('fr-FR')+' FCFA';
+  document.getElementById('total-panier').textContent=total.toLocaleString('fr-FR')+' FCFA';
+  bas.style.display='block';
+}
+function chgQte(cle,d){const a=panier.find(x=>x.cle===cle);if(!a)return;a.qte+=d;if(a.qte<=0)panier=panier.filter(x=>x.cle!==cle);updatePanier();}
+function supprimer(cle){panier=panier.filter(x=>x.cle!==cle);updatePanier();}
+function ouvrirPanier(){document.getElementById('panier-sidebar').classList.add('ouvert');document.getElementById('overlay').classList.add('visible');document.body.style.overflow='hidden';updatePanier();}
+function fermerPanier(){document.getElementById('panier-sidebar').classList.remove('ouvert');document.getElementById('overlay').classList.remove('visible');document.body.style.overflow='';}
+function commander(){
+  if(!panier.length)return;
+  const wa=chargerConfig().whatsapp||'';
+  const total=panier.reduce((s,x)=>s+x.prix*x.qte,0);
+  if(!wa){
+    toast('⚠️ Numéro WhatsApp non configuré (voir Admin → Paramètres)');
+    return;
+  }
+  // Construire le message récapitulatif
+  const lignes=panier.map(a=>`• ${a.nom} (${a.taille}) x${a.qte} = ${(a.prix*a.qte).toLocaleString('fr-FR')} FCFA`).join('\n');
+  const msg=`Bonjour, je voudrais passer une commande :\n\n${lignes}\n\n*TOTAL : ${total.toLocaleString('fr-FR')} FCFA*\n\nMerci de me confirmer la disponibilité et le mode de paiement.`;
+  const num=wa.replace(/\D/g,'');
+  const url=`https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+  window.open(url,'_blank');
+  panier=[];updatePanier();fermerPanier();
+}
+
+// ═══ FAVORIS ═══
+function toggleFav(id,btn){const i=favoris.indexOf(id);if(i>=0){favoris.splice(i,1);btn.textContent='♡';btn.classList.remove('aime');}else{favoris.push(id);btn.textContent='♥';btn.classList.add('aime');toast('Ajouté aux favoris');}}
+function toggleFavModal(){if(!produitActuel)return;const id=produitActuel.id;const btn=document.getElementById('btn-fav-modal');const i=favoris.indexOf(id);if(i>=0){favoris.splice(i,1);btn.textContent='♡';btn.classList.remove('aime');}else{favoris.push(id);btn.textContent='♥';btn.classList.add('aime');toast('Ajouté aux favoris');}}
+
+// ═══ TOAST ═══
+let notifT;
+function toast(msg){const el=document.getElementById('notif-bar');document.getElementById('notif-texte').textContent=msg;el.classList.add('visible');clearTimeout(notifT);notifT=setTimeout(()=>el.classList.remove('visible'),3000);}
+
+// ═══ NEWSLETTER ═══
+function inscrire(){const e=document.getElementById('email-nl').value.trim();if(!e||!e.includes('@')){toast('Email invalide');return;}toast('Inscription confirmée ! Merci.');document.getElementById('email-nl').value='';}
+
+// ═══ COMPTE À REBOURS ═══
+function lancerCompteur(){
+  const fin=new Date();fin.setHours(fin.getHours()+23,fin.getMinutes()+45,fin.getSeconds()+30);
+  setInterval(()=>{const d=fin-new Date();if(d<=0)return;const h=Math.floor(d/3600000),m=Math.floor((d%3600000)/60000),s=Math.floor((d%60000)/1000);document.getElementById('cpt-h').textContent=String(h).padStart(2,'0');document.getElementById('cpt-m').textContent=String(m).padStart(2,'0');document.getElementById('cpt-s').textContent=String(s).padStart(2,'0');},1000);
+}
+
+// ═══ ADMIN — ACCÈS ═══
+function ouvrirAdmin(){
+  document.getElementById('admin-overlay').classList.add('visible');
+  document.getElementById('admin-login').style.display='flex';
+  document.getElementById('admin-dashboard').classList.remove('visible');
+  document.getElementById('admin-mdp').value='';
+  document.getElementById('admin-erreur').style.display='none';
+  document.body.style.overflow='hidden';
+}
+function fermerAdmin(){
+  document.getElementById('admin-overlay').classList.remove('visible');
+  document.body.style.overflow='';
+}
+function verifierMdp(){
+  const val=document.getElementById('admin-mdp').value;
+  if(val===chargerMdp()){
+    document.getElementById('admin-login').style.display='none';
+    document.getElementById('admin-dashboard').classList.add('visible');
+    renderAdminTable();
+    renderAdminStats();
+  } else {
+    document.getElementById('admin-erreur').style.display='block';
+    document.getElementById('admin-mdp').value='';
+  }
+}
+
+// ═══ ADMIN — NAVIGATION ═══
+function afficherPanel(id,btn){
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('visible'));
+  document.getElementById('panel-'+id).classList.add('visible');
+  document.querySelectorAll('.admin-nav-btn').forEach(b=>b.classList.remove('actif'));
+  if(btn)btn.classList.add('actif');
+}
+
+// ═══ ADMIN — STATS ═══
+function renderAdminStats(){
+  const total=produits.length;
+  const soldes=produits.filter(p=>p.tag==='soldes'||p.prixB).length;
+  const nouveautes=produits.filter(p=>p.tag==='nouveaute').length;
+  const valeur=produits.reduce((s,p)=>s+p.prix,0);
+  document.getElementById('admin-stats').innerHTML=`
+    <div class="stat-card"><div class="stat-num">${total}</div><div class="stat-label">Total produits</div></div>
+    <div class="stat-card"><div class="stat-num">${nouveautes}</div><div class="stat-label">Nouveautés</div></div>
+    <div class="stat-card"><div class="stat-num">${soldes}</div><div class="stat-label">En promotion</div></div>
+    <div class="stat-card"><div class="stat-num">${Math.round(valeur/1000)}K</div><div class="stat-label">Valeur stock (FCFA)</div></div>`;
+}
+
+// ═══ ADMIN — TABLE PRODUITS ═══
+function renderAdminTable(){
+  const tbody=document.getElementById('admin-tbody');
+  tbody.innerHTML=produits.map(p=>{
+    const rem=p.prixB?`−${Math.round((1-p.prix/p.prixB)*100)}%`:'—';
+    const catLabel={'danfani':'Faso Danfani','koko':'Koko Danda','pret-a-porter':'Prêt-à-porter','accessoires':'Accessoires'}[p.cat]||p.cat;
+    const tagLabel={normal:'Normal',nouveaute:'Nouveau',bestseller:'Best-seller',soldes:'Promo'}[p.tag]||p.tag;
+    const tagCls={normal:'badge-normal',nouveaute:'badge-nouveau',bestseller:'badge-bestseller',soldes:'badge-solde'}[p.tag]||'badge-normal';
+    const thumb=p.image
+      ? `<div class="table-thumb" style="background-image:url('${p.image}')"></div>`
+      : `<div class="table-thumb">${p.emoji||'👗'}</div>`;
+    return `<tr>
+      <td>${thumb}</td>
+      <td><strong style="color:var(--creme)">${p.nom}</strong><br><span style="font-size:11px;color:var(--gris)">${p.sous||''}</span></td>
+      <td>${catLabel}</td>
+      <td style="color:var(--or);font-weight:500">${p.prix.toLocaleString('fr-FR')} FCFA</td>
+      <td style="color:var(--gris)">${p.prixB?p.prixB.toLocaleString('fr-FR')+' FCFA ('+rem+')':'—'}</td>
+      <td><span class="table-badge ${tagCls}">${tagLabel}</span></td>
+      <td style="font-size:12px;color:rgba(255,255,255,.6)">${(p.tailles||[]).join(', ')}</td>
+      <td><div class="table-actions">
+        <button class="btn-edit" onclick="ouvrirFormulaire(${p.id})">✏ Modifier</button>
+        <button class="btn-delete" onclick="supprimerProduit(${p.id})">✕ Supprimer</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+  renderAdminStats();
+}
+
+// ═══ ADMIN — FORMULAIRE ═══
+function ouvrirFormulaire(id){
+  modeEdit=id;
+  const p=id?produits.find(x=>x.id===id):null;
+  document.getElementById('form-modal-titre').textContent=id?'Modifier l\'article':'Ajouter un habit';
+  document.getElementById('f-nom').value=p?p.nom:'';
+  document.getElementById('f-sous').value=p?p.sous||'':'';
+  document.getElementById('f-cat').value=p?p.cat:'danfani';
+  document.getElementById('f-tag').value=p?p.tag:'normal';
+  document.getElementById('f-prix').value=p?p.prix:'';
+  document.getElementById('f-prix-barre').value=p&&p.prixB?p.prixB:'';
+  document.getElementById('f-tailles').value=p?(p.tailles||[]).join(', '):'';
+  document.getElementById('f-desc').value=p?p.desc||'':'';
+  document.getElementById('f-image').value=p?p.image||'':'';
+  document.getElementById('f-emoji').value=p?p.emoji||'👗':'👗';
+  previewImage();
+  document.getElementById('form-modal-overlay').classList.add('visible');
+}
+function fermerFormulaire(){document.getElementById('form-modal-overlay').classList.remove('visible');}
+function fermerFormClic(e){if(e.target===document.getElementById('form-modal-overlay'))fermerFormulaire();}
+
+// Emoji picker
+document.getElementById('emoji-picker').addEventListener('click',e=>{
+  if(e.target.textContent.trim()){
+    document.getElementById('f-emoji').value=e.target.textContent.trim();
+    previewEmoji();
+  }
+});
+function previewImage(){
+  const url=document.getElementById('f-image').value.trim();
+  const prev=document.getElementById('f-preview');
+  if(url){prev.style.backgroundImage=`url('${url}')`;prev.textContent='';}
+  else previewEmoji();
+}
+function previewEmoji(){
+  const url=document.getElementById('f-image').value.trim();
+  const prev=document.getElementById('f-preview');
+  if(!url){prev.style.backgroundImage='';prev.textContent=document.getElementById('f-emoji').value||'👗';}
+}
+
+function sauvegarderProduit(){
+  const nom=document.getElementById('f-nom').value.trim();
+  const prix=parseInt(document.getElementById('f-prix').value);
+  const tailles=document.getElementById('f-tailles').value.split(',').map(t=>t.trim()).filter(Boolean);
+  if(!nom){alert('Le nom est obligatoire');return;}
+  if(!prix||isNaN(prix)){alert('Entrez un prix valide');return;}
+  if(!tailles.length){alert('Entrez au moins une taille');return;}
+  const prixB=parseInt(document.getElementById('f-prix-barre').value)||null;
+  const prod={
+    id: modeEdit||nextId++,
+    nom,
+    sous: document.getElementById('f-sous').value.trim(),
+    cat: document.getElementById('f-cat').value,
+    tag: document.getElementById('f-tag').value,
+    prix, prixB,
+    tailles,
+    desc: document.getElementById('f-desc').value.trim(),
+    image: document.getElementById('f-image').value.trim(),
+    emoji: document.getElementById('f-emoji').value.trim()||'👗',
+  };
+  if(modeEdit){
+    const idx=produits.findIndex(x=>x.id===modeEdit);
+    if(idx>=0)produits[idx]=prod;
+  } else {
+    produits.push(prod);
+  }
+  sauvegarder(produits);
+  renderAdminTable();
+  renderProduits();
+  fermerFormulaire();
+  toast(modeEdit?'Article modifié ✓':'Article ajouté ✓');
+}
+
+function supprimerProduit(id){
+  const p=produits.find(x=>x.id===id);
+  if(!p)return;
+  if(!confirm(`Supprimer "${p.nom}" ?`))return;
+  produits=produits.filter(x=>x.id!==id);
+  sauvegarder(produits);
+  renderAdminTable();
+  renderProduits();
+  toast('Article supprimé');
+}
+
+// ═══ PARAMÈTRES ═══
+function chargerConfig(){
+  const s=localStorage.getItem('fasofani_config');
+  return s?JSON.parse(s):{whatsapp:'',nom:'Faso Fani',annonce:'Faso Danfani & Koko Danda — Tissés à la main au Burkina Faso · Livraison partout en Afrique'};
+}
+function sauvegarderConfig(cfg){localStorage.setItem('fasofani_config',JSON.stringify(cfg));}
+
+function chargerMdp(){return localStorage.getItem('fasofani_mdp')||'admin123';}
+function sauvegarderMdp(mdp){localStorage.setItem('fasofani_mdp',mdp);}
+
+function changerMdp(){
+  const actuel=document.getElementById('mdp-actuel').value;
+  const nouveau=document.getElementById('mdp-nouveau').value;
+  const confirm2=document.getElementById('mdp-confirm').value;
+  if(actuel!==chargerMdp()){toast('❌ Mot de passe actuel incorrect');return;}
+  if(nouveau.length<4){toast('❌ Mot de passe trop court (min 4 caractères)');return;}
+  if(nouveau!==confirm2){toast('❌ Les mots de passe ne correspondent pas');return;}
+  sauvegarderMdp(nouveau);
+  document.getElementById('mdp-actuel').value='';
+  document.getElementById('mdp-nouveau').value='';
+  document.getElementById('mdp-confirm').value='';
+  toast('✓ Mot de passe mis à jour');
+}
+
+function sauvegarderParams(){
+  const nom=document.getElementById('param-nom').value.trim();
+  const annonce=document.getElementById('param-annonce').value.trim();
+  const wa=document.getElementById('param-whatsapp').value.trim();
+  const cfg=chargerConfig();
+  cfg.nom=nom||cfg.nom;
+  cfg.annonce=annonce||cfg.annonce;
+  cfg.whatsapp=wa;
+  sauvegarderConfig(cfg);
+  if(nom){document.querySelectorAll('.logo,.footer-logo,.admin-logo').forEach(el=>{el.innerHTML=nom.toUpperCase().replace(' ','<br>')||nom;});}
+  if(annonce){document.querySelector('.annonce-barre').textContent='✦ '+annonce+' ✦';}
+  toast('✓ Paramètres sauvegardés' + (wa ? ' — WhatsApp : '+wa : ''));
+}
+
+function appliquerConfig(){
+  const cfg=chargerConfig();
+  if(cfg.whatsapp) document.getElementById('param-whatsapp').value=cfg.whatsapp;
+  if(cfg.annonce) document.querySelector('.annonce-barre').textContent='✦ '+cfg.annonce+' ✦';
+}
+
+function exporterDonnees(){
+  const json=JSON.stringify(produits,null,2);
+  const blob=new Blob([json],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='produits_maison_elite.json';
+  a.click();
+}
+
+function importerDonnees(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{
+      const data=JSON.parse(ev.target.result);
+      if(!Array.isArray(data)){alert('Fichier invalide');return;}
+      produits=data;
+      sauvegarder(produits);
+      nextId=Math.max(...produits.map(p=>p.id),0)+1;
+      renderAdminTable();renderProduits();
+      toast(`✓ ${data.length} produits importés`);
+    }catch{alert('Erreur de lecture du fichier JSON');}
+  };
+  reader.readAsText(file);
+}
+
+function reinitialiser(){
+  if(!confirm('Réinitialiser avec les produits par défaut ? Vos modifications seront perdues.'))return;
+  produits=JSON.parse(JSON.stringify(PRODUITS_DEFAUT));
+  sauvegarder(produits);
+  nextId=Math.max(...produits.map(p=>p.id),0)+1;
+  renderAdminTable();renderProduits();
+  toast('✓ Produits réinitialisés');
+}
+
+// ═══ INIT ═══
+renderProduits();
+lancerCompteur();
+updatePanier();
+appliquerConfig();
+</script>
+</body>
+</html>
